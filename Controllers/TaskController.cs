@@ -17,13 +17,13 @@ public class TaskController
             Console.WriteLine("2) View All Tasks");
             Console.WriteLine("3) Mark Task as Completed");
             Console.WriteLine("4) Delete Task");
-            Console.WriteLine("0) Exit");
+            Console.WriteLine("5) Exit");
             Console.Write("Select an option: ");
 
             var choice = Console.ReadLine();
             Console.WriteLine();
 
-            if (choice == "0") break;
+            if (choice == "5") break;
 
             switch (choice)
             {
@@ -56,7 +56,7 @@ public class TaskController
 
     private void ViewTasks()
     {
-        var tasks = service.GetAll();
+        var tasks = service.GetSortedByCompletionThenDueDate();
         if (!tasks.Any())
         {
             Console.WriteLine("No tasks available.");

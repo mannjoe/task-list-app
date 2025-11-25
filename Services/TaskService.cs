@@ -40,18 +40,9 @@ namespace TaskListApp.Services
             tasks.Remove(task);
             return true;
         }
-        public IEnumerable<TaskItem> GetPending()
+        public IEnumerable<TaskItem> GetSortedByCompletionThenDueDate()
         {
-            return tasks.Where(t => !t.IsCompleted);
-        }
-        public IEnumerable<TaskItem> GetCompleted()
-        {
-            return tasks.Where(t => t.IsCompleted);
-        }
-
-        public IEnumerable<TaskItem> GetSortedByDueDate()
-        {
-            return tasks.OrderBy(t => t.DueDate);
+            return tasks.OrderBy(t => t.IsCompleted).ThenBy(t => t.DueDate);
         }
     }
 
